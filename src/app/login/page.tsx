@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import axios from "axios";
 import { toast } from "react-hot-toast";
+import { signIn } from "next-auth/react" // Client-side import
 
 export default function LoginPage() {
     const router = useRouter();
@@ -95,6 +96,30 @@ export default function LoginPage() {
                         >
                             Login
                         </button>
+                        {/* the GAouth portion added here */}
+                        
+                        <div className="w-full mt-4 flex flex-col gap-2">
+                            <div className="relative flex py-2 items-center">
+                                <div className="flex-grow border-t border-gray-600"></div>
+                                <span className="flex-shrink mx-4 text-gray-400">Or continue with</span>
+                                <div className="flex-grow border-t border-gray-600"></div>
+                            </div>
+                            
+                            <button
+                                className="w-full bg-white text-black py-2 rounded-lg font-semibold hover:bg-gray-200 flex justify-center items-center gap-2"
+                                onClick={() => signIn('google', { callbackUrl: '/profile' })}
+                            >
+                                <span>🔵</span> Google
+                            </button>
+                            
+                            <button
+                                className="w-full bg-[#24292e] text-white py-2 rounded-lg font-semibold hover:bg-[#333] flex justify-center items-center gap-2"
+                                onClick={() => signIn('github', { callbackUrl: '/profile' })}
+                            >
+                                <span>🐙</span> GitHub
+                            </button>
+                        </div>
+
                         <button
                             className="w-full text-sm text-blue-400 hover:underline hover:text-blue-300 mb-4"
                             onClick={() => setShowForgot(true)}

@@ -12,6 +12,10 @@ export async function POST(request:NextRequest) {
         const reqBody = await request.json()
         const {username, email, password} = reqBody;
 
+        // 1. Manual Validation (Since Mongoose won't do it anymore)
+        if (!password || password.trim().length < 6) {
+            return NextResponse.json({ error: "Password is required for email signup" }, { status: 400 });
+        }
         console.log(reqBody);
 
         const user = await User.findOne({email});

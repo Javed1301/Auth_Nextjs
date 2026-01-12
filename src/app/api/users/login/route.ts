@@ -10,6 +10,12 @@ export async function POST(request: NextRequest) {
   try {
     const reqBody = await request.json();
     const { email, password } = reqBody;
+
+    if (!password) {
+        return NextResponse.json({ 
+            error: "Please login with your social account (Google/GitHub)." 
+        });
+    }
     
 
     const validUser = await User.findOne({ email });

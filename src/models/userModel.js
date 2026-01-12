@@ -14,8 +14,12 @@ const userSchema = new mongoose.Schema({
     },
     password:{
         type:String,
-        required:[true,"Please provide a password"],
+        required:false,
         
+    },
+    provider: {
+        type: String,
+        default: "credentials", // "google", "github", or "credentials"
     },
     isVerified:{
         type:Boolean,
